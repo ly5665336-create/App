@@ -18,7 +18,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 {
-const SYMBOL="__SYMBOL__",ARABIC="__ARABIC__",LATIN="__LATIN__",shot=new URLSearchParams(location.search).get('shot');
+const SYMBOL="__SYMBOL__",ARABIC="__ARABIC__",shot=new URLSearchParams(location.search).get('shot');
 if(shot)document.body.classList.add('shot');
 const msg=document.getElementById('msg');let gl;
 try{gl=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:!!shot})}catch(e){msg.textContent='المتصفح ده مش بيدعم العرض المجسّم'}
@@ -30,7 +30,7 @@ const cam=new T.PerspectiveCamera(28,1,.1,200),oc=new OrbitControls(cam,gl.domEl
 oc.enablePan=false;oc.enableDamping=true;oc.minDistance=14;oc.maxDistance=60;oc.minPolarAngle=.6;oc.maxPolarAngle=2;oc.minAzimuthAngle=-1.2;oc.maxAzimuthAngle=1.2;
 const sun=new T.DirectionalLight('#fff6e8',2.15);sun.position.set(-4,13,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.blurSamples=16;sun.shadow.bias=-.0004;
 Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:45});sc.add(sun);
-const mat=(c,r)=>new T.MeshPhysicalMaterial({color:c,roughness:r,clearcoat:.35,clearcoatRoughness:.35}),cream=mat('#f9e8d2',.5),green=mat('#0f4137',.42),clay=mat('#b9501e',.45),amber=mat('#f0a65a',.45);
+const mat=(c,r)=>new T.MeshPhysicalMaterial({color:c,roughness:r,clearcoat:.35,clearcoatRoughness:.35}),cream=mat('#f9e8d2',.5),green=mat('#0f4137',.42);
 const shapes=p=>new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${p}"/></svg>`).paths.flatMap(q=>SVGLoader.createShapes(q));
 // one design unit = 1/200 scene unit; the drawing's y axis points down
 const solid=(sh,h,z,m,b=9)=>{const e=new T.ExtrudeGeometry(sh,{depth:h-b,bevelEnabled:true,bevelThickness:b,bevelSize:b*.28,bevelOffset:-b*.28,bevelSegments:5,curveSegments:24}),g=toCreasedNormals(e,.35);
@@ -43,15 +43,15 @@ const tile=(w,r)=>{const s=new T.Shape(),h=w/2,k=r;s.moveTo(-h+k,-h);s.lineTo(h-
 function build(kind){
  const g=new T.Group(),art=new T.Group(),z=0,name=kind==='name';
  for(const s of shapes(SYMBOL))art.add(wide(s)>1200?solid(s,kind==='sign'?330:250,z,cream,30):solid(s,kind==='sign'?170:110,z,cream,30));
- if(kind==='full'||kind==='sign')for(const [t,m] of [[ARABIC,cream],[LATIN,kind==='sign'?clay:amber]])for(const s of shapes(t))art.add(solid(s,kind==='sign'?170:90,z,m,7));
+ if(kind==='full'||kind==='sign')for(const s of shapes(ARABIC))art.add(solid(s,kind==='sign'?170:90,z,cream,7));
  const b=new T.Box3().setFromObject(art),c=b.getCenter(new T.Vector3()),size=b.getSize(new T.Vector3());
  const f=(kind==='icon'||name?1580:kind==='full'?1640:1800)/Math.max(size.x,size.y);
  art.position.set(-c.x*f,-c.y*f,0);art.scale.set(f,f,f);g.add(art);
  if(kind==='sign')art.traverse(o=>{if(o.isMesh&&o.material===cream)o.material=green});
  else g.add(solid(tile(2150,500),190,-190,green,60));
  if(name){ // the approved icon, with the name standing on the same wall right below it
-  const w=new T.Group();for(const [t,m] of [[ARABIC,green],[LATIN,clay]])for(const s of shapes(t))w.add(solid(s,130,0,m,8));
-  const q=new T.Box3().setFromObject(w),m=q.getCenter(new T.Vector3()),f=1560/(q.max.x-q.min.x);
+  const w=new T.Group();for(const s of shapes(ARABIC))w.add(solid(s,130,0,green,8));
+  const q=new T.Box3().setFromObject(w),m=q.getCenter(new T.Vector3()),f=1700/(q.max.x-q.min.x);
   w.scale.set(f,f,1);w.position.set(-m.x*f,1075+170-q.min.y*f,-190);g.add(w);
   const total=1075+170+(q.max.y-q.min.y)*f;for(const o of g.children)o.position.y-=(total-1075)/2;
  }

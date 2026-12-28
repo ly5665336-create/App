@@ -8,7 +8,7 @@ def svg(p,ink,bg=None,pad=0,size=None,fit=.74,radius=0):
     if size: s=size*fit/max(x1-x0,y1-y0); p=move(p,size/2-(x0+x1)/2*s,size/2-(y0+y1)/2*s,s); W=H=size
     else: p=move(p,pad-x0,pad-y0); W,H=round(x1-x0+2*pad,2),round(y1-y0+2*pad,2)
     r=f'<rect width="{W}" height="{H}" rx="{radius}" fill="{bg}"/>' if bg else ""
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="ضُلّنا DULLNA"><title>ضُلّنا | DULLNA</title>{r}<path fill="{ink}" d="{d(p)}"/></svg>',W,H
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="ضُلّنا"><title>ضُلّنا</title>{r}<path fill="{ink}" d="{d(p)}"/></svg>',W,H
 def save(path,s,width):
     f=f"{ROOT}/{path}"; os.makedirs(os.path.dirname(f),exist_ok=True); open(f+".svg","w").write(s[0])
     jobs.append([f+".svg",f+".png",width,round(width*s[2]/s[1])])
@@ -25,12 +25,12 @@ os.makedirs(f"{ROOT}/app-icon/sizes",exist_ok=True)
 for z in (180,120,60,29): jobs.append([f"{ROOT}/app-icon/app-icon.svg",f"{ROOT}/app-icon/sizes/app-icon-{z}.png",z,z])
 
 # primary logo: the icon tile with the name below it
-def primary(name_ink,latin_ink,tile_ink,sym_ink,bg):
-    W,T=1500,1000; w=word(1); x0,y0,x1,y1=w.bounds; s=760/(x1-x0); H=round(150+T+80+(y1-y0)*s+150)
+def primary(name_ink,tile_ink,sym_ink,bg):
+    W,T=1500,1000; w=word(1); x0,y0,x1,y1=w.bounds; s=840/(x1-x0); H=round(150+T+90+(y1-y0)*s+150)
     t=svg(SYMBOL,sym_ink,size=T,fit=.735)[0].split("</title>")[1].replace("</svg>","")
-    at=lambda p:d(move(p,W/2-(x0+x1)/2*s,150+T+80-y0*s,s)); r=f'<rect width="{W}" height="{H}" fill="{bg}"/>' if bg else ""
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="ضُلّنا DULLNA"><title>ضُلّنا | DULLNA</title>{r}<g transform="translate(250 150)"><rect width="{T}" height="{T}" rx="225" fill="{tile_ink}"/>{t}</g><path fill="{name_ink}" d="{at(arabic(1))}"/><path fill="{latin_ink}" d="{at(LATIN)}"/></svg>',W,H
-for v,a in (("on-light",(GREEN,CLAY,GREEN,CREAM,PAPER)),("on-dark",(CREAM,AMBER,CREAM,GREEN,GREEN)),("light-transparent",(GREEN,CLAY,GREEN,CREAM,None)),("dark-transparent",(CREAM,AMBER,CREAM,GREEN,None))): save(f"primary/primary-{v}",primary(*a),2000)
+    at=lambda p:d(move(p,W/2-(x0+x1)/2*s,150+T+90-y0*s,s)); r=f'<rect width="{W}" height="{H}" fill="{bg}"/>' if bg else ""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="ضُلّنا"><title>ضُلّنا</title>{r}<g transform="translate(250 150)"><rect width="{T}" height="{T}" rx="225" fill="{tile_ink}"/>{t}</g><path fill="{name_ink}" d="{at(arabic(1))}"/></svg>',W,H
+for v,a in (("on-light",(GREEN,GREEN,CREAM,PAPER)),("on-dark",(CREAM,CREAM,GREEN,GREEN)),("light-transparent",(GREEN,GREEN,CREAM,None)),("dark-transparent",(CREAM,CREAM,GREEN,None))): save(f"primary/primary-{v}",primary(*a),2000)
 
 import page as old          # phone mock-up and base styles
 ic=svg(SYMBOL,CREAM,GREEN,size=1024)[0]; il=svg(SYMBOL,GREEN,CREAM,size=1024)[0]
@@ -49,7 +49,7 @@ body,.type{{font-family:Alexandria,Tahoma,sans-serif}}body{{--c:{GREEN};--l:{PAP
 .phone .screen{{background:linear-gradient(160deg,{PAPER},#d9c7a6)}}.phone.dk .screen{{background:linear-gradient(160deg,#1c5a4d,#061f1a)}}</style></head><body>
 <section class="hero"><div><h1>شعار ضُلّنا</h1><p>تلات أشخاص قاعدين مع بعض تحت ضُل واحد. مرسوم من جديد من الصورة اللي بعتّها، بمنحنيات نضيفة تتكبّر لأي مقاس.</p></div>{S(stacked(1),CREAM)}</section>
 <section class="two"><h2>نسختين للاسم</h2><div><div>{S(word(1),GREEN)}<h3>ب. قراءة أوضح (ترشيحي)</h3><p>اللام بطول الألف والضمة موجودة، فالكلمة بتتقري «ضُلّنا» من أول نظرة.</p></div>
-<div>{S(word(0),GREEN)}<h3>أ. زي صورتك</h3><p>اللام قصيرة، فممكن تتشاف سِنّة زي النون. ومفيش ضمة على الضاد.</p></div></div></section>
+<div>{S(word(0),GREEN)}<h3>أ. الحروف زي صورتك</h3><p>اللام قصيرة، فممكن تتشاف سِنّة زي النون. ومفيش ضمة على الضاد.</p></div></div></section>
 <div class="pair"><div class="lt">{S(lockup(1),GREEN)}</div><div class="dk">{S(lockup(1),CREAM)}</div></div>
 <div class="use"><div class="phones">{old.phone(ic,0,0)}{old.phone(il,0,1)}</div><div class="spec"><h3>الأيقونة من 120 لحد 16 بكسل</h3><div class="sizes">{sizes}</div><p>الأيقونة فيها الرمز بس، لأن الاسم بيتكتب تحتها على الشاشة، وجواها مش هيتقري.</p>
 <h3>أبيض وأسود</h3><div class="mono"><div>{S(stacked(1),"#000")}</div><div>{S(stacked(1),"#fff")}</div></div></div></div>

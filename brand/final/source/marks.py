@@ -23,16 +23,10 @@ def arabic(clear):
         tail=P("M1313 -29C1313 38 1282 70 1216 66L1213 33C1252 34 1278 18 1278 -20Z")
         parts=[minus(body,eye),sh,dot(1257,134+16,56),dot(473,183,56),move(union(ring,tail),0,-8)]
     return union(*parts)
-LATIN=union(minus(P("M235 627H290C330 627 355 653 355 690C355 727 330 753 290 753H235Z"),P("M265 654V726H289C311 726 324 711 324 690C324 669 311 654 289 654Z")),
- P("M447 627H478V696C478 717 488 727 506 727C524 727 534 717 534 696V627H565V697C565 735 543 756 506 756C469 756 447 735 447 697Z"),
- P("M662 627H693V726H755V753H662Z"),P("M843 627H874V726H936V753H843Z"),
- P("M1024 627H1052L1114 703V627H1144V753H1118L1055 676V753H1024Z"),
- minus(P("M1286 627H1318L1372 753H1339L1328 727H1275L1264 753H1231Z"),P("M1285 703H1318L1301.500 660Z")))
-def word(clear): return union(arabic(clear),LATIN)
+def word(clear): return arabic(clear)   # the name is Arabic only
 def stacked(clear):
     w=word(clear); return union(SYMBOL,move(w,50.5,1350+(128 if clear else 0)))
 def lockup(clear):
     w=word(clear); x0,y0,x1,y1=w.bounds; a0,b0,a1,b1=SYMBOL.bounds; s=(y1-y0)/(b1-b0)*1.04
     return union(w,move(SYMBOL,x0-130-a1*s,(y0+y1)/2-(b0+b1)/2*s,s))   # symbol on the left, as in the reference
 GREEN,CREAM,PAPER="#0F4137","#F9E8D2","#FFF7EE"
-CLAY,AMBER="#B9501E","#F0A65A"   # DULLNA: clay on light grounds, amber on dark ones
