@@ -23,7 +23,8 @@ const app = $('#app'), scrolls = {}, ls = localStorage;
 const saver = () => ls.saver !== 'off';
 const dark = () => ls.dark ? ls.dark === 'on' : matchMedia('(prefers-color-scheme:dark)').matches;
 const paint = () => document.documentElement.toggleAttribute('data-dark', dark());
-const go = r => { if (location.hash === '#/' + r) render(); else location.hash = '#/' + r; };
+// `swap` takes the place of a finished form, so going back never lands on it again.
+const go = (r, swap) => { if (location.hash === '#/' + r) render(); else if (swap) location.replace('#/' + r); else location.hash = '#/' + r; };
 const back = r => { if (history.state?.in) history.back(); else go(r); };
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200); }
 
@@ -232,21 +233,21 @@ const A = {
 async function send() { if (!me) return {}; const r = await flush(me.id); if (at === 'home') render(); return r; }
 const F = {
   async code(f) { const r = await api('/login/code', { contact: f.contact }); login = { contact: f.contact, ...r }; sessionStorage.login = JSON.stringify(login); go('otp'); },
-  async verify(f) { const r = await api('/login/verify', { contact: login.contact, code: f.code }); sessionStorage.removeItem('login'); setMe(r.me); go(me.ready ? 'home' : 'setup'); },
-  async setup(f) { const first = !me.ready; setMe((await api('/me', { name: f.name, bio: f.bio, city: f.city, skills: [...form.skills], agree: !!f.agree })).me); go(first ? 'home' : 'profile'); },
+  async verify(f) { const r = await api('/login/verify', { contact: login.contact, code: f.code }); sessionStorage.removeItem('login'); setMe(r.me); go(me.ready ? 'home' : 'setup', true); },
+  async setup(f) { const first = !me.ready; setMe((await api('/me', { name: f.name, bio: f.bio, city: f.city, skills: [...form.skills], agree: !!f.agree })).me); go(first ? 'home' : 'profile', true); },
   search(f) { sessionStorage.q = f.q.trim(); render(); },
   async create() {
     if (form.kind === 'image' && !form.thumb) throw new Error('اختار صورة'); clearTimeout(keepDraft.t);
     const x = { ...form, client: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}` }; if (x.kind === 'text') x.thumb = x.mid = x.orig = null;
     await queue(x); await drop('draft'); bmp?.close(); bmp = null; toast('بنرسل عملك'); const r = await flush(me.id);
-    if (r[x.client]) { toast('عملك اتنشر'); go(`work/${r[x.client]}`); } else { go('home'); const y = (await outbox(me.id)).find(y => y.client === x.client); toast(y?.error ?? 'مافي نت. عملك محفوظ، وبيترسل براه'); }
+    if (r[x.client]) { toast('عملك اتنشر'); go(`work/${r[x.client]}`, true); } else { go('home', true); const y = (await outbox(me.id)).find(y => y.client === x.client); toast(y?.error ?? 'مافي نت. عملك محفوظ، وبيترسل براه'); }
   },
   async reply(f, e) { const r = await api(`/posts/${e.dataset.id}/reply`, { a: f.a, b: f.b ?? '' }); $('#none')?.remove(); $('#replies').insertAdjacentHTML('afterbegin', out(answer(r.reply, false))); e.reset(); toast('وصل ردك'); return true; },
-  async sit(f) { const r = await api('/sits', { q: f.q, minutes: +form.minutes, starts: form.start === 'later' ? new Date(f.at).getTime() : 0 }); go(`sit/${r.id}`); },
+  async sit(f) { const r = await api('/sits', { q: f.q, minutes: +form.minutes, starts: form.start === 'later' ? new Date(f.at).getTime() : 0 }); go(`sit/${r.id}`, true); },
   async say(f, e) { await api(`/sits/${e.dataset.id}/say`, { body: f.body }); e.reset(); $('textarea', e).style.height = ''; await fresh; await freshSit(e.dataset.id); scrollTo(0, 1e7); },
   async summary(f, e) { await api(`/sits/${e.dataset.id}/summary`, { summary: f.summary }); toast('الخلاصة اتحفظت'); render(); },
   async msg(f, e) { await api('/threads', { to: e.dataset.to, body: f.body }); e.reset(); $('textarea', e).style.height = ''; await fresh; await freshChat(e.dataset.id); scrollTo(0, 1e7); },
-  async first(f, e) { const r = await api('/threads', { to: e.dataset.to, body: f.body }); toast(r.asked ? 'رسلنا طلبك' : 'وصلت'); go(`chat/${r.id}`); },
+  async first(f, e) { const r = await api('/threads', { to: e.dataset.to, body: f.body }); toast(r.asked ? 'رسلنا طلبك' : 'وصلت'); go(`chat/${r.id}`, true); },
   async report(f, e) { await api('/reports', { type: e.dataset.type, id: e.dataset.id, reason: form.why, note: f.note }); toast('وصلنا بلاغك، شكرًا'); back('home'); },
   async appeal(f, e) { await api(`/cases/${e.dataset.id}/appeal`, { text: f.text }); render(); },
 };
