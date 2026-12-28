@@ -35,3 +35,4 @@ def lockup(clear):
     w=word(clear); x0,y0,x1,y1=w.bounds; a0,b0,a1,b1=SYMBOL.bounds; s=(y1-y0)/(b1-b0)*1.04
     return union(w,move(SYMBOL,x0-130-a1*s,(y0+y1)/2-(b0+b1)/2*s,s))   # symbol on the left, as in the reference
 GREEN,CREAM,PAPER="#0F4137","#F9E8D2","#FFF7EE"
+CLAY,AMBER="#B9501E","#F0A65A"   # DULLNA: clay on light grounds, amber on dark ones
