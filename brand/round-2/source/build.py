@@ -17,7 +17,7 @@ def ink(l): return l if "sun" in l else {"main":union(*l.values())}   # one ink,
 for n,I,W,m,a,bg,cl,cd,t1,t2 in CONCEPTS:
     L=lockup(I,W)
     def one(c,l):  # single ink; where two tones touch, the sunlit part becomes a tint so the edge survives
-        return {k:(c if k!="sun" else {"#000":"#8a8a8a","#fff":"#9a9a9a"}[c]) for k in l}
+        return {k:(c if k!="sun" else {"#000":"#8a8a8a","#fff":"#9a9a9a"}[c]) for k in {*l,"main"}}
     for kind,l,px in (("wordmark",W,2000),("lockup",L,2800),("symbol",I,1500)):
         x0,_,x1,_=bounds(l)
         for v,c,b in (("on-light",cl,bg),("on-dark",cd,m),("color-transparent",cl,None),("reversed-transparent",cd,None),("mono-black",one("#000",l),None),("mono-white",one("#fff",l),None)):
