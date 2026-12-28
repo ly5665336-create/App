@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شعار ضُلّنا 3D</title>
+<meta name="claude:search" content="Interactive 3D view of the DULLNA (ضُلّنا) logo: a green tile with three cream figures under a raised canopy that casts a real shadow. Drag to turn it, switch between app icon, full logo and free-standing sign. 3D logo viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#ecdcc3;color:#0f4137;font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,nav{position:fixed;inset-inline:0;text-align:center;padding:20px 16px;pointer-events:none}h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.3}p{margin:2px 0 0}
+nav{bottom:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}button{pointer-events:auto;font:inherit;min-height:46px;padding:0 18px;border:2px solid #0f4137;border-radius:23px;background:#fff7ee;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#0f4137;color:#f9e8d2}button:focus-visible{outline:3px solid #0f4137;outline-offset:3px}
+.shot header,.shot nav{display:none}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<header><h1>شعار ضُلّنا 3D</h1><p id="msg">لفّه بإيدك وشوف الضُّل</p></header>
+<nav><button id="icon" aria-pressed="true">الأيقونة</button><button id="full" aria-pressed="false">الشعار كامل</button><button id="sign" aria-pressed="false">مجسّم لوحده</button></nav>
+<script type="module">
+import * as T from 'three';
+import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const SYMBOL="M37 671C105 365 450 50 870 50C1270 50 1650 360 1671 708C1580 625 1470 576 1370 576C1310 576 1250 598 1199 635C1160 480 1020 380 862 380C730 380 615 455 559 576C480 527 425 520 370 520C240 520 115 580 37 671ZM527 1067C450 1070 385 1040 331 980C340 1045 390 1085 460 1095C610 1110 725 1150 763 1248C670 1273 540 1291 410 1291C215 1291 108 1240 108 1120C108 990 205 817 325 817C430 817 480 940 527 1067ZM951 1233C1010 1060 1190 883 1385 883C1500 883 1561 1040 1561 1165C1561 1250 1480 1293 1355 1293C1280 1293 1210 1278 1148 1257C1240 1210 1320 1150 1345 1081C1230 1165 1080 1225 951 1233ZM558 1035C575 880 680 732 826 732C970 732 1065 850 1094 1003L1070 1027C920 977 730 970 558 1035ZM1432 773C1432 824.91 1389.91 867 1338 867C1286.09 867 1244 824.91 1244 773C1244 721.09 1286.09 679 1338 679C1389.91 679 1432 721.09 1432 773ZM480 705C480 756.91 437.91 799 386 799C334.09 799 292 756.91 292 705C292 653.09 334.09 611 386 611C437.91 611 480 653.09 480 705ZM927 624C927 675.36 885.36 717 834 717C782.64 717 741 675.36 741 624C741 572.64 782.64 531 834 531C885.36 531 927 572.64 927 624Z",WORD="M107.5 1584L230.5 1572L230.5 1833Q230.5 1887 282.5 1887L415.5 1887Q462.5 1887 462.5 1843L462.5 1759L586.5 1746L586.5 1843Q586.5 1887 630.5 1887L700.5 1887Q744.5 1887 744.5 1843L744.5 1586L870.5 1564L870.5 1843Q870.5 1887 914.5 1887L1010.5 1887Q1054.5 1887 1054.5 1843L1054.5 1763L1171.5 1751L1171.5 1861C1240.5 1743 1340.5 1677 1436.5 1677C1535.5 1677 1600.5 1748 1600.5 1840C1600.5 1938 1530.5 2018 1435.5 2018L1190.5 2018C1155.5 2018 1128.5 2000 1111.5 1966C1090.5 2000 1060.5 2018 1025.5 2018L895.5 2018C855.5 2018 820.5 1998 804.5 1963C788.5 1998 750.5 2018 710.5 2018L615.5 2018C575.5 2018 540.5 1998 522.5 1963C505.5 1998 470.5 2018 430.5 2018L255.5 2018C165.5 2018 107.5 1953 107.5 1863ZM1262.5 1892L1425.5 1892C1455.5 1892 1475.5 1870 1475.5 1843C1475.5 1813 1450.5 1792 1412.5 1792C1350.5 1792 1300.5 1833 1262.5 1892ZM285.5 2105L340.5 2105C380.5 2105 405.5 2131 405.5 2168C405.5 2205 380.5 2231 340.5 2231L285.5 2231ZM1300.28 1497.1Q1281.46 1494.92 1267.52 1480.98Q1251 1464.46 1251 1441.1L1251 1440.9Q1251 1417.54 1267.52 1401.02Q1284.04 1384.5 1307.4 1384.5L1307.6 1384.5Q1330.96 1384.5 1347.48 1401.02Q1364 1417.54 1364 1440.9L1364 1441.1Q1364 1445.99 1363.28 1450.57C1360.39 1511.04 1329.27 1539.8 1266.5 1536L1263.5 1503C1277.69 1503.36 1290.16 1501.48 1300.28 1497.1ZM693.5 1458L732.5 1450C734.5 1480 742.5 1496 756.5 1496C770.5 1496 776.5 1482 774.5 1440L811.5 1434C814.5 1470 818.5 1484 834.5 1483C850.5 1482 852.5 1465 848.5 1427L888.5 1417C900.5 1480 885.5 1523 835.5 1523C820.5 1523 807.5 1518 799.5 1509C790.5 1528 772.5 1538 747.5 1538C710.5 1538 695.5 1510 693.5 1458ZM1074.5 2105L1102.5 2105L1164.5 2181L1164.5 2105L1194.5 2105L1194.5 2231L1168.5 2231L1105.5 2154L1105.5 2231L1074.5 2231ZM1363.5 1628C1363.5 1658.93 1338.43 1684 1307.5 1684C1276.57 1684 1251.5 1658.93 1251.5 1628C1251.5 1597.07 1276.57 1572 1307.5 1572C1338.43 1572 1363.5 1597.07 1363.5 1628ZM579.5 1661C579.5 1691.93 554.43 1717 523.5 1717C492.57 1717 467.5 1691.93 467.5 1661C467.5 1630.07 492.57 1605 523.5 1605C554.43 1605 579.5 1630.07 579.5 1661ZM1336.5 2105L1368.5 2105L1422.5 2231L1389.5 2231L1378.5 2205L1325.5 2205L1314.5 2231L1281.5 2231ZM497.5 2105L528.5 2105L528.5 2174C528.5 2195 538.5 2205 556.5 2205C574.5 2205 584.5 2195 584.5 2174L584.5 2105L615.5 2105L615.5 2175C615.5 2213 593.5 2234 556.5 2234C519.5 2234 497.5 2213 497.5 2175ZM712.5 2105L743.5 2105L743.5 2204L805.5 2204L805.5 2231L712.5 2231ZM893.5 2105L924.5 2105L924.5 2204L986.5 2204L986.5 2231L893.5 2231ZM315.5 2132L315.5 2204L339.5 2204C361.5 2204 374.5 2189 374.5 2168C374.5 2147 361.5 2132 339.5 2132ZM1307.6 1462.5Q1316.46 1462.5 1322.73 1456.23Q1329 1449.96 1329 1441.1L1329 1440.9Q1329 1432.04 1322.73 1425.77Q1316.46 1419.5 1307.6 1419.5L1307.4 1419.5Q1298.54 1419.5 1292.27 1425.77Q1286 1432.04 1286 1440.9L1286 1441.1Q1286 1449.96 1292.27 1456.23Q1298.54 1462.5 1307.4 1462.5ZM1335.5 2181L1368.5 2181L1352 2138Z",shot=new URLSearchParams(location.search).get('shot');
+if(shot)document.body.classList.add('shot');
+const msg=document.getElementById('msg');let gl;
+try{gl=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:!!shot})}catch(e){msg.textContent='المتصفح ده مش بيدعم العرض المجسّم'}
+if(gl){
+document.body.prepend(gl.domElement);gl.shadowMap.enabled=true;gl.shadowMap.type=T.VSMShadowMap;gl.toneMapping=T.NoToneMapping;
+const sc=new T.Scene();if(shot!=='clear')sc.background=new T.Color('#ecdcc3');
+sc.environment=new T.PMREMGenerator(gl).fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.3;
+const cam=new T.PerspectiveCamera(28,1,.1,200),oc=new OrbitControls(cam,gl.domElement);
+oc.enablePan=false;oc.enableDamping=true;oc.minDistance=14;oc.maxDistance=60;oc.minPolarAngle=.6;oc.maxPolarAngle=2;oc.minAzimuthAngle=-1.2;oc.maxAzimuthAngle=1.2;
+const sun=new T.DirectionalLight('#fff6e8',2.15);sun.position.set(-4,13,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.blurSamples=16;sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:45});sc.add(sun);
+const mat=(c,r)=>new T.MeshPhysicalMaterial({color:c,roughness:r,clearcoat:.35,clearcoatRoughness:.35}),cream=mat('#f9e8d2',.5),green=mat('#0f4137',.42);
+const shapes=p=>new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${p}"/></svg>`).paths.flatMap(q=>SVGLoader.createShapes(q));
+// one design unit = 1/200 scene unit; the drawing's y axis points down
+const solid=(sh,h,z,m,b=9)=>{const g=new T.ExtrudeGeometry(sh,{depth:h-b,bevelEnabled:true,bevelThickness:b,bevelSize:b*.42,bevelOffset:-b*.42,bevelSegments:5,curveSegments:20});
+ const o=new T.Mesh(g,m);o.position.z=z;o.castShadow=o.receiveShadow=true;return o};
+const wide=s=>{const b=new T.Box2().setFromPoints(s.getPoints());return b.max.x-b.min.x};
+const tile=(w,r)=>{const s=new T.Shape(),h=w/2,k=r;s.moveTo(-h+k,-h);s.lineTo(h-k,-h);s.bezierCurveTo(h-k*.35,-h,h,-h+k*.35,h,-h+k);s.lineTo(h,h-k);s.bezierCurveTo(h,h-k*.35,h-k*.35,h,h-k,h);s.lineTo(-h+k,h);s.bezierCurveTo(-h+k*.35,h,-h,h-k*.35,-h,h-k);s.lineTo(-h,-h+k);s.bezierCurveTo(-h,-h+k*.35,-h+k*.35,-h,-h+k,-h);return s};
+function build(kind){
+ const g=new T.Group(),art=new T.Group(),z=kind==='sign'?0:0;
+ for(const s of shapes(SYMBOL))art.add(wide(s)>1200?solid(s,kind==='sign'?330:250,z,cream,30):solid(s,kind==='sign'?170:110,z,cream,30));
+ if(kind!=='icon')for(const s of shapes(WORD))art.add(solid(s,kind==='sign'?170:90,z,cream,7));
+ const b=new T.Box3().setFromObject(art),c=b.getCenter(new T.Vector3()),size=b.getSize(new T.Vector3());
+ const f=(kind==='icon'?1580:kind==='full'?1640:1800)/Math.max(size.x,size.y);
+ art.position.set(-c.x*f,-c.y*f,0);art.scale.set(f,f,f);g.add(art);
+ if(kind==='sign')art.traverse(o=>{if(o.isMesh)o.material=green});
+ else g.add(solid(tile(2150,500),190,-190,green,60));
+ g.scale.set(.005,-.005,.005);
+ // mirrored axis: turn the triangles back round so lighting and exports stay correct
+ g.updateMatrixWorld(true);const out=new T.Group();
+ g.traverse(o=>{if(!o.isMesh)return;const q=o.geometry.clone().applyMatrix4(o.matrixWorld),p=q.attributes;
+  for(const a of Object.values(p)){const n=a.itemSize;for(let i=0;i<a.count;i+=3)for(let k=0;k<n;k++){const u=a.array[(i+1)*n+k];a.array[(i+1)*n+k]=a.array[(i+2)*n+k];a.array[(i+2)*n+k]=u}}
+  const m=new T.Mesh(q,o.material);m.castShadow=m.receiveShadow=true;out.add(m)});
+ return out}
+const wall=new T.Mesh(new T.PlaneGeometry(200,200),shot==='clear'?new T.ShadowMaterial({opacity:.22}):new T.MeshStandardMaterial({color:'#ecdcc3',roughness:1}));wall.receiveShadow=true;sc.add(wall);
+let model;const show=k=>{if(model){sc.remove(model);model.traverse(o=>o.geometry?.dispose())}model=build(k);sc.add(model);wall.position.z=k==='sign'?-.02:-1;
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',b.id===k)};
+const fit=()=>{const w=innerWidth,h=innerHeight;gl.setPixelRatio(shot?1:Math.min(devicePixelRatio,2));gl.setSize(w,h,false);cam.aspect=w/h;const s=shot?31:Math.max(34,27/Math.min(cam.aspect,1)*1.05);oc.maxDistance=s*1.5;cam.position.setLength(s);cam.updateProjectionMatrix()};
+cam.position.set(-9,5,28);if(shot==='front')cam.position.set(0,0,30);oc.update();fit();cam.lookAt(0,0,0);addEventListener('resize',fit);
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{show(b.id);dirty=true};
+show('icon');
+const draw=()=>gl.render(sc,cam);
+// draw only when something moved, so an idle page costs nothing
+let dirty=true;oc.addEventListener('change',()=>dirty=true);addEventListener('resize',()=>dirty=true);
+if(!shot)gl.setAnimationLoop(()=>{oc.update();if(dirty){dirty=false;draw()}});
+window.view={show,draw,get model(){return model},T};
+}}
+</script></body></html>

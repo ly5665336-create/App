@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شعار ضُلّنا 3D</title>
+<meta name="claude:search" content="Interactive 3D view of the DULLNA (ضُلّنا) logo: a green tile with three cream figures under a raised canopy that casts a real shadow. Drag to turn it, switch between app icon, full logo and free-standing sign. 3D logo viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#ecdcc3;color:#0f4137;font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,nav{position:fixed;inset-inline:0;text-align:center;padding:20px 16px;pointer-events:none}h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.3}p{margin:2px 0 0}
+nav{bottom:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}button{pointer-events:auto;font:inherit;min-height:46px;padding:0 18px;border:2px solid #0f4137;border-radius:23px;background:#fff7ee;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#0f4137;color:#f9e8d2}button:focus-visible{outline:3px solid #0f4137;outline-offset:3px}
+.shot header,.shot nav{display:none}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<header><h1>شعار ضُلّنا 3D</h1><p id="msg">لفّه بإيدك وشوف الضُّل</p></header>
+<nav><button id="icon" aria-pressed="true">الأيقونة</button><button id="full" aria-pressed="false">الشعار كامل</button><button id="sign" aria-pressed="false">مجسّم لوحده</button></nav>
+<script type="module">
+import * as T from 'three';
+import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const SYMBOL="__SYMBOL__",WORD="__WORD__",shot=new URLSearchParams(location.search).get('shot');
+if(shot)document.body.classList.add('shot');
+const msg=document.getElementById('msg');let gl;
+try{gl=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:!!shot})}catch(e){msg.textContent='المتصفح ده مش بيدعم العرض المجسّم'}
+if(gl){
+document.body.prepend(gl.domElement);gl.shadowMap.enabled=true;gl.shadowMap.type=T.VSMShadowMap;gl.toneMapping=T.NoToneMapping;
+const sc=new T.Scene();if(shot!=='clear')sc.background=new T.Color('#ecdcc3');
+sc.environment=new T.PMREMGenerator(gl).fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.3;
+const cam=new T.PerspectiveCamera(28,1,.1,200),oc=new OrbitControls(cam,gl.domElement);
+oc.enablePan=false;oc.enableDamping=true;oc.minDistance=14;oc.maxDistance=60;oc.minPolarAngle=.6;oc.maxPolarAngle=2;oc.minAzimuthAngle=-1.2;oc.maxAzimuthAngle=1.2;
+const sun=new T.DirectionalLight('#fff6e8',2.15);sun.position.set(-4,13,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.blurSamples=16;sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:45});sc.add(sun);
+const mat=(c,r)=>new T.MeshPhysicalMaterial({color:c,roughness:r,clearcoat:.35,clearcoatRoughness:.35}),cream=mat('#f9e8d2',.5),green=mat('#0f4137',.42);
+const shapes=p=>new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${p}"/></svg>`).paths.flatMap(q=>SVGLoader.createShapes(q));
+// one design unit = 1/200 scene unit; the drawing's y axis points down
+const solid=(sh,h,z,m,b=9)=>{const g=new T.ExtrudeGeometry(sh,{depth:h-b,bevelEnabled:true,bevelThickness:b,bevelSize:b*.42,bevelOffset:-b*.42,bevelSegments:5,curveSegments:20});
+ const o=new T.Mesh(g,m);o.position.z=z;o.castShadow=o.receiveShadow=true;return o};
+const wide=s=>{const b=new T.Box2().setFromPoints(s.getPoints());return b.max.x-b.min.x};
+const tile=(w,r)=>{const s=new T.Shape(),h=w/2,k=r;s.moveTo(-h+k,-h);s.lineTo(h-k,-h);s.bezierCurveTo(h-k*.35,-h,h,-h+k*.35,h,-h+k);s.lineTo(h,h-k);s.bezierCurveTo(h,h-k*.35,h-k*.35,h,h-k,h);s.lineTo(-h+k,h);s.bezierCurveTo(-h+k*.35,h,-h,h-k*.35,-h,h-k);s.lineTo(-h,-h+k);s.bezierCurveTo(-h,-h+k*.35,-h+k*.35,-h,-h+k,-h);return s};
+function build(kind){
+ const g=new T.Group(),art=new T.Group(),z=kind==='sign'?0:0;
+ for(const s of shapes(SYMBOL))art.add(wide(s)>1200?solid(s,kind==='sign'?330:250,z,cream,30):solid(s,kind==='sign'?170:110,z,cream,30));
+ if(kind!=='icon')for(const s of shapes(WORD))art.add(solid(s,kind==='sign'?170:90,z,cream,7));
+ const b=new T.Box3().setFromObject(art),c=b.getCenter(new T.Vector3()),size=b.getSize(new T.Vector3());
+ const f=(kind==='icon'?1580:kind==='full'?1640:1800)/Math.max(size.x,size.y);
+ art.position.set(-c.x*f,-c.y*f,0);art.scale.set(f,f,f);g.add(art);
+ if(kind==='sign')art.traverse(o=>{if(o.isMesh)o.material=green});
+ else g.add(solid(tile(2150,500),190,-190,green,60));
+ g.scale.set(.005,-.005,.005);
+ // mirrored axis: turn the triangles back round so lighting and exports stay correct
+ g.updateMatrixWorld(true);const out=new T.Group();
+ g.traverse(o=>{if(!o.isMesh)return;const q=o.geometry.clone().applyMatrix4(o.matrixWorld),p=q.attributes;
+  for(const a of Object.values(p)){const n=a.itemSize;for(let i=0;i<a.count;i+=3)for(let k=0;k<n;k++){const u=a.array[(i+1)*n+k];a.array[(i+1)*n+k]=a.array[(i+2)*n+k];a.array[(i+2)*n+k]=u}}
+  const m=new T.Mesh(q,o.material);m.castShadow=m.receiveShadow=true;out.add(m)});
+ return out}
+const wall=new T.Mesh(new T.PlaneGeometry(200,200),shot==='clear'?new T.ShadowMaterial({opacity:.22}):new T.MeshStandardMaterial({color:'#ecdcc3',roughness:1}));wall.receiveShadow=true;sc.add(wall);
+let model;const show=k=>{if(model){sc.remove(model);model.traverse(o=>o.geometry?.dispose())}model=build(k);sc.add(model);wall.position.z=k==='sign'?-.02:-1;
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',b.id===k)};
+const fit=()=>{const w=innerWidth,h=innerHeight;gl.setPixelRatio(shot?1:Math.min(devicePixelRatio,2));gl.setSize(w,h,false);cam.aspect=w/h;const s=shot?31:Math.max(34,27/Math.min(cam.aspect,1)*1.05);oc.maxDistance=s*1.5;cam.position.setLength(s);cam.updateProjectionMatrix()};
+cam.position.set(-9,5,28);if(shot==='front')cam.position.set(0,0,30);oc.update();fit();cam.lookAt(0,0,0);addEventListener('resize',fit);
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{show(b.id);dirty=true};
+show('icon');
+const draw=()=>gl.render(sc,cam);
+// draw only when something moved, so an idle page costs nothing
+let dirty=true;oc.addEventListener('change',()=>dirty=true);addEventListener('resize',()=>dirty=true);
+if(!shot)gl.setAnimationLoop(()=>{oc.update();if(dirty){dirty=false;draw()}});
+window.view={show,draw,get model(){return model},T};
+}}
+</script></body></html>
