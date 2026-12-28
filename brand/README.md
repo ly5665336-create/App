@@ -1,7 +1,10 @@
 # هوية ضُلّنا | DULLNA
 
-- `round-2/` الاتجاهات الحالية: خط واحد، أربع أصوات، حد الضُّل
-- `round-1/` الجولة الأولى: الضاد، الراكوبة، لنا
+- `final/` الشعار الحالي، مرسوم من الصورة المرجعية
+  - `A-as-sent/` الاسم زي الصورة
+  - `B-clear-reading/` لام أطول وضمة
+  - `symbol/` و`app-icon/` مشتركين بين النسختين
+- `round-1/` و`round-2/` و`round-3/` المحاولات السابقة
 
-افتح `index.html` جوه أي جولة للمقارنة. كل اتجاه فيه `wordmark` و`lockup` و`symbol` و`app-icon` بصيغتي SVG وPNG.
-إعادة التوليد: `python3 round-2/source/build.py`
+كل الشعارات بصيغتي SVG وPNG، والعرض في `final/index.html`.
+إعادة التوليد: `python3 final/source/build.py`
