@@ -17,6 +17,10 @@ with wave.open(f"{W}/voice.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2
 json.dump(plan, open(f"{W}/plan.json", "w"), ensure_ascii=False); json.dump([[p["line"], p["sec"]] for p in plan], open(f"{W}/timing.json", "w"))
 jobs = [subprocess.Popen(["node", "--no-warnings", H + "/record.cjs", W + "/film", W + "/timing.json"]), subprocess.Popen(["node", H + "/stage.cjs", W + "/plan.json", W + "/stage"])]
 if any(j.wait() for j in jobs): sys.exit("filming failed")
+from PIL import Image  # full cards are saved without transparency, and ffmpeg drops frames around a change of format
+for f, _ in json.load(open(W + "/stage/list.json")):
+    im = Image.open(f"{W}/stage/{f}")
+    if im.mode != "RGBA": im.convert("RGBA").save(f"{W}/stage/{f}", compress_level=1)
 film = json.load(open(W + "/film/list.json")); first = film["open1"][0][0]; items = [(f, s) for p in plan for f, s in film.get(p["line"], [[first, p["sec"]]])]
 def concat(name, items):
     with open(f"{W}/{name}.txt", "w") as o:
