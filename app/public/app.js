@@ -240,7 +240,7 @@ const F = {
     if (form.kind === 'image' && !form.thumb) throw new Error('اختار صورة'); clearTimeout(keepDraft.t);
     const x = { ...form, client: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}` }; if (x.kind === 'text') x.thumb = x.mid = x.orig = null;
     await queue(x); await drop('draft'); bmp?.close(); bmp = null; toast('بنرسل عملك'); const r = await flush(me.id);
-    if (r[x.client]) { toast('عملك اتنشر'); go(`work/${r[x.client]}`, true); } else { go('home', true); const y = (await outbox(me.id)).find(y => y.client === x.client); toast(y?.error ?? 'مافي نت. عملك محفوظ، وبيترسل براه'); }
+    if (r[x.client]) { toast('عملك اتنشر'); go(`work/${r[x.client]}`, true); } else { scrolls['#/home'] = 0; go('home', true); const y = (await outbox(me.id)).find(y => y.client === x.client); toast(y?.error ?? 'مافي نت. عملك محفوظ، وبيترسل براه'); }
   },
   async reply(f, e) { const r = await api(`/posts/${e.dataset.id}/reply`, { a: f.a, b: f.b ?? '' }); $('#none')?.remove(); $('#replies').insertAdjacentHTML('afterbegin', out(answer(r.reply, false))); e.reset(); toast('وصل ردك'); return true; },
   async sit(f) { const r = await api('/sits', { q: f.q, minutes: +form.minutes, starts: form.start === 'later' ? new Date(f.at).getTime() : 0 }); go(`sit/${r.id}`, true); },
