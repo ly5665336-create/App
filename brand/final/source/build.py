@@ -24,6 +24,14 @@ save("app-icon/app-icon",svg(SYMBOL,CREAM,GREEN,size=1024),1024); save("app-icon
 os.makedirs(f"{ROOT}/app-icon/sizes",exist_ok=True)
 for z in (180,120,60,29): jobs.append([f"{ROOT}/app-icon/app-icon.svg",f"{ROOT}/app-icon/sizes/app-icon-{z}.png",z,z])
 
+# primary logo: the icon tile with the name below it
+def primary(name_ink,tile_ink,sym_ink,bg):
+    W,T=1500,1000; w=word(1); x0,y0,x1,y1=w.bounds; s=760/(x1-x0); H=round(150+T+80+(y1-y0)*s+150)
+    t=svg(SYMBOL,sym_ink,size=T,fit=.735)[0].split("</title>")[1].replace("</svg>","")
+    n=d(move(w,W/2-(x0+x1)/2*s,150+T+80-y0*s,s)); r=f'<rect width="{W}" height="{H}" fill="{bg}"/>' if bg else ""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="ضُلّنا DULLNA"><title>ضُلّنا | DULLNA</title>{r}<g transform="translate(250 150)"><rect width="{T}" height="{T}" rx="225" fill="{tile_ink}"/>{t}</g><path fill="{name_ink}" d="{n}"/></svg>',W,H
+for v,a in (("on-light",(GREEN,GREEN,CREAM,PAPER)),("on-dark",(CREAM,CREAM,GREEN,GREEN)),("light-transparent",(GREEN,GREEN,CREAM,None)),("dark-transparent",(CREAM,CREAM,GREEN,None))): save(f"primary/primary-{v}",primary(*a),2000)
+
 import page as old          # phone mock-up and base styles
 ic=svg(SYMBOL,CREAM,GREEN,size=1024)[0]; il=svg(SYMBOL,GREEN,CREAM,size=1024)[0]
 S=lambda p,c: svg(p,c)[0]
