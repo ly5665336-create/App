@@ -34,7 +34,7 @@ save('app-icon/adaptive-foreground',432,432,mark(216,248,1.45)); save('app-icon/
 save('app-icon/adaptive-monochrome',432,432,mark(216,248,1.45,'#000','#000'))
 vd=''.join(f'    <path android:fillColor="{c}" android:fillType="evenOdd" android:pathData="{d(g,216,248,1.45)}"/>\n' for g,c in ((lam(),INK),(sukun(),RED)))
 open(f'{OUT}/app-icon/ic_launcher_foreground.xml','w').write(f'<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="432" android:viewportHeight="432">\n{vd}</vector>\n')
-for k in ('qiyam','sujud','women','mushaf','dua','tasbih','masjid','hilal'):
+for k in ('qiyam','sujud','women','mushaf','dua','tasbih','masjid','hilal','hadith','qisas','sira','sunan','library'):
     g,h=icons()[k]
     for n,a,b in (('',INK,RED),('-on-dark',MILK,RED)): save(f'icons/{k}{n}',100,100,P(g,a,0,100)+P(h,b,0,100))
 # flat marks of the other four directions
