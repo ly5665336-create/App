@@ -9,6 +9,7 @@
 | `assets/icons` | رموز العبادات والمكتبة، للفاتح والداكن |
 | `assets/directions` | علامات الاتجاهات الأربعة الأخرى |
 | `screens` | شاشات 1080×2400، وشاشات التطبيق الأساسية في `screens/app` |
+| `prototype` | تجربة تفاعلية لشاشة الأذكار |
 | `presentation` | صفحة العرض والصور |
 | `source` | الهندسة ومشاهد Blender لإعادة التوليد (`bpy`, `shapely`, `fonttools`) |
 
