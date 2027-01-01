@@ -6,9 +6,9 @@
 |---|---|
 | `assets/logo` | الشعار والاسم: ملوّن، على الداكن، أحادي (SVG + PNG) |
 | `assets/app-icon` | أيقونة المتجر 512 وطبقات Android التكيّفية و VectorDrawable |
-| `assets/icons` | ثمانية رموز، للفاتح والداكن |
+| `assets/icons` | رموز العبادات والمكتبة، للفاتح والداكن |
 | `assets/directions` | علامات الاتجاهات الأربعة الأخرى |
-| `screens` | شاشات 1080×2400 |
+| `screens` | شاشات 1080×2400، وشاشات التطبيق الأساسية في `screens/app` |
 | `presentation` | صفحة العرض والصور |
 | `source` | الهندسة ومشاهد Blender لإعادة التوليد (`bpy`, `shapely`, `fonttools`) |
 

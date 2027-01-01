@@ -18,9 +18,10 @@ tot='<tr class="tot"><th scope="row">المجموع من ٧٠</th>'+''.join(f'<t
 icons=[('qiyam','القيام'),('sujud','السجود'),('women','المصلّية'),('mushaf','القرآن'),('dua','الدعاء'),('tasbih','الأذكار'),('masjid','المسجد'),('hilal','الهلال')]
 ic=''.join(f'<li>{svg("icons/"+k)}<span>{t}</span></li>' for k,t in icons)
 live=open(f'{A}/logo/mark-color.svg').read().replace('<path fill="#F0492E"','<path class="fall" fill="#F0492E"').replace('<svg ','<svg aria-hidden="true" ',1)
+apps=''.join(f'<figure><img src="img/app-{k}.jpg" width="720" height="1600" loading="lazy" alt="شاشة {t}"><figcaption><b>{t}</b>{c}</figcaption></figure>' for k,t,c in (('home','الرئيسية','ماذا بقي من يومي؟'),('quran-read','القراءة','أين توقفت؟'),('quran-listen','الاستماع','من يقرأ الآن؟'),('library','المكتبة','ماذا أتعلم اليوم؟')))
 html=f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>هوية الزم</title>
-<meta name="claude:search" content="Brand identity presentation in Arabic for an Islamic habit app. Shows five rendered logo directions, a scored comparison, the recommended minimal mark (an Arabic letter lam holding a red ring), colours, typeface, icon set, and phone, app store and splash screen mockups on a pale lilac ground.">
+<meta name="claude:search" content="Brand identity presentation in Arabic for an Islamic habit app. Shows five rendered logo directions, a scored comparison, the recommended minimal mark (an Arabic letter lam holding a red ring), colours, typeface, icon set, and phone, app store, splash and four app screen mockups on a pale lilac ground.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&display=swap">
 <style>
@@ -41,7 +42,8 @@ button{{font:500 16px Alexandria,sans-serif;min-height:44px;padding:0 20px;margi
 .ty{{margin-top:56px;font-size:clamp(40px,8vw,92px);line-height:1.4;font-weight:600}}
 ul{{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(8,1fr);gap:28px 20px;text-align:center}}li svg{{width:100%;max-width:84px;height:auto;display:block;margin:0 auto 8px}}li{{font-size:14px;line-height:1.5}}
 .sz{{display:flex;flex-wrap:wrap;gap:28px;align-items:end;margin-top:56px}}.sz img{{border-radius:24%}}.full img{{width:100%}}.cap{{padding-top:22px}}
-@media(max-width:760px){{.dir,.two{{grid-template-columns:1fr}}.dir:nth-of-type(even) img{{order:0}}ul{{grid-template-columns:repeat(4,1fr)}}th,td{{padding:10px 3px;font-size:14px}}td{{font-size:16px}}.sw{{grid-template-columns:3fr 2fr 2fr}}.hero img{{height:62vh}}}}
+.apps{{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.2vw,28px);margin-top:40px}}figure{{margin:0}}figure img{{border-radius:22px;width:100%;outline:1px solid #26132F1f}}figcaption{{margin-top:14px;font-size:15px;line-height:1.6}}figcaption b{{display:block;font-size:17px;font-weight:600}}
+@media(max-width:760px){{.apps{{grid-template-columns:1fr 1fr;gap:28px 14px}}.dir,.two{{grid-template-columns:1fr}}.dir:nth-of-type(even) img{{order:0}}ul{{grid-template-columns:repeat(4,1fr)}}th,td{{padding:10px 3px;font-size:14px}}td{{font-size:16px}}.sw{{grid-template-columns:3fr 2fr 2fr}}.hero img{{height:62vh}}}}
 </style></head><body>
 <header class="hero"><img src="img/sukun_wide.jpg" alt="حرف لام يحتضن حلقة السكون الحمراء" width="2400" height="1200"><div>{svg('logo/lockup-vertical-color')}<h1 style="font-size:clamp(20px,2.4vw,28px);line-height:1.6;font-weight:400;max-width:30ch">الزمْ: فعل أمر مبنيّ على السكون. من هذه الجملة بدأت الهوية.</h1></div></header>
 <section class="band"><div class="in"><h2>خمسة اتجاهات</h2><p class="lead">كل اتجاه يجيب عن سؤال واحد بطريقة مختلفة: كيف يبدو الالتزام؟ ولا يعتمد أي شعار منها على قبة أو فانوس أو زخرفة ذهبية.</p></div></section>
@@ -50,12 +52,13 @@ ul{{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns
 <div class="scroll"><table><thead><tr><td></td>{"".join(f'<th scope="col">{n}</th>' for n in names)}</tr></thead><tbody>{rows}{tot}</tbody></table></div><p style="font-size:14px;margin-top:14px">الدرجات من ١٠، وهي تقديري المهني وليست نتيجة اختبار مع مستخدمين.</p></div></section>
 <section class="band pick"><div class="in two"><div><h2>خط واحد. حلقة واحدة.</h2><p class="lead">اللام هي أول حرف في جذر «لزم»، مرسومة بقطّة قلم القصب. وفي حضنها السكون، حيث يوضع فعلاً في الكتابة.</p><p class="lead"><b>ما هذه الحلقة؟</b> هي علامة السكون ( ـْ ) وليست نقطة. النقطة مصمتة والسكون دائرة مفرغة، واسمه من السكينة.</p><p class="lead">والحلقة حمراء لأن علامات الضبط في المصاحف المبكرة كُتبت بحبر يخالف لون الحروف، وكان الأحمر أشهرها.</p><p class="lead">عند فتح التطبيق تنزل الحلقة وتستقر. هذه هي الحركة الوحيدة في الهوية.</p></div>
 <div class="live" id="live" style="color:var(--ink)">{live}<button id="again" type="button">أعد الحركة</button></div></div></section>
-<section class="band"><div class="in"><h2>ثلاثة ألوان، وخط واحد، وثمانية رموز</h2>
+<section class="band"><div class="in"><h2>ثلاثة ألوان، وخط واحد، وقاعدة واحدة للرموز</h2>
 <div class="sw"><div style="background:var(--dawn)"><b>غَلَس</b>ضوء ما قبل الفجر<code>#DDD4E6</code></div><div style="background:var(--ink);color:#fff"><b>حِبر</b>للحروف والنص<code>#26132F</code></div><div style="background:var(--red)"><b>زنجفر</b><code>#F0492E</code></div></div>
 <p class="ty">قليلٌ دائم</p><p>خط Alexandria للعربية واللاتينية، مفتوح المصدر. الشعار نفسه مرسوم يدوياً وليس من خط جاهز.</p>
 <ul>{ic}</ul><p class="lead">كل رمز يتبع قاعدة الشعار: حبر وحلقة واحدة. الحلقة رأسٌ للمصلّي، وشاهدٌ للسبحة، وهلالٌ للقبة.</p>
 <div class="sz">{"".join(f'<img src="img/icon.svg" width="{s}" height="{s}" alt="أيقونة التطبيق بمقاس {s} بكسل">' for s in (192,96,48,24))}</div></div></section>
 <section class="full" style="background:var(--dawn)"><div class="band in"><h2>شاشة الافتتاح</h2><p class="lead">على Galaxy A73، بأبعاد الجهاز وشاشته.</p></div><img src="img/phone_hero.jpg" alt="هاتف Galaxy A73 يعرض شاشة افتتاح الزم" width="1600" height="1600" loading="lazy"></section>
-<section class="full" style="background:#3A1B47;color:#fff"><div class="band in"><h2>في الهاتف وفي المتجر</h2><p class="lead">من اليمين: شاشة اليوم، الأيقونة بين التطبيقات، وصفحة Google Play. الصفحة تصوّر افتراضي والبيانات للعرض فقط.</p></div><img src="img/phone_trio.jpg" alt="ثلاثة هواتف: شاشة اليوم، الشاشة الرئيسية، وصفحة المتجر" width="2400" height="1500" loading="lazy"></section>
+<section class="full" style="background:#3A1B47;color:#fff"><div class="band in"><h2>في الهاتف وفي المتجر</h2><p class="lead">من اليمين: الشاشة الرئيسية، الأيقونة بين التطبيقات، وصفحة Google Play. الصفحة تصوّر افتراضي والبيانات للعرض فقط.</p></div><img src="img/phone_trio.jpg" alt="ثلاثة هواتف: شاشة التطبيق الرئيسية، والأيقونة بين التطبيقات، وصفحة المتجر" width="2400" height="1500" loading="lazy"></section>
+<section class="band"><div class="in"><h2>شاشات التطبيق</h2><p class="lead">لكل شاشة سؤال واحد تجيب عنه. حلقة الصلاة وأشرطة التقدّم الحمراء تُظهر ما أنجزته، والأزرار بالحبر. البيانات للعرض فقط.</p><div class="apps">{apps}</div></div></section>
 </main><script>{{const f=document.querySelector('.fall');document.getElementById('again').addEventListener('click',()=>{{f.style.animation='none';f.getBoundingClientRect();f.style.animation=''}})}}</script></body></html>'''
 open(f'{H}/index.html','w').write(html)

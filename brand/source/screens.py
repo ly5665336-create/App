@@ -13,21 +13,13 @@ I=lambda k,s=24:f'<img src="file://{A}/icons/{k}.svg" width="{s}" height="{s}">'
 os.makedirs(out,exist_ok=True)
 page('splash',f'''<div style="position:absolute;inset:0;background:url(file://{os.path.abspath(bg)}) center/cover"></div>
 <img style="position:absolute;left:94px;bottom:118px;width:172px" src="file://{A}/logo/lockup-vertical-color.svg">''')
-# --- home: one ring for the day, three commitments, nothing else
+# --- day ring, reused in the store screenshots
 import math
 def arc_(i,done):
     a0=-90+i*72+9;a1=a0+54;p=lambda a:(100+80*math.cos(math.radians(a)),100+80*math.sin(math.radians(a)))
     (x0,y0),(x1,y1)=p(a0),p(a1); return f'<path d="M{x0:.1f} {y0:.1f}A80 80 0 0 1 {x1:.1f} {y1:.1f}" stroke="{"#F0492E" if done else "#26132F22"}"/>'
 ringsvg='<svg width="232" height="232" viewBox="0 0 200 200" fill="none" stroke-width="22" stroke-linecap="round" style="transform:scaleX(-1);display:block;margin:auto">'+''.join(arc_(i,i<3) for i in range(5))+'</svg>'
-rows=[('mushaf','ورد القرآن','صفحتان',1),('tasbih','أذكار المساء','٥ دقائق',0),('dua','دعاء','دقيقة',0)]
-def row(k,t,s,ok):
-    c='<svg width="26" height="26"><circle cx="13" cy="13" r="%s" fill="none" stroke="%s" stroke-width="%s"/></svg>'%(('8.5','#F0492E','7') if ok else ('11.5','#26132F44','1.6'))
-    return f'<div style="display:flex;align-items:center;gap:14px;height:76px;border-bottom:1px solid #26132F1c">{I(k,32)}<div style="flex:1"><b style="font-weight:600;font-size:16px;display:block;line-height:1.5">{t}</b><span style="opacity:.68;font-size:13px">{s}</span></div>{c}</div>'
-page('home',f'''<div style="position:absolute;inset:0 0 auto;height:452px;background:#DDD4E6"></div><div style="position:relative;padding:58px 24px 0">
-<h1 style="font-size:26px;font-weight:600;line-height:1.3">يومُ الجمعة</h1>
-<div style="position:relative;margin-top:34px">{ringsvg}<div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center"><b style="font-size:30px;font-weight:600;line-height:1.3">المغرب</b><span style="font-size:15px">بعد ٤٨ دقيقة</span></div></div>
-<p style="text-align:center;font-size:15px;margin-top:20px">ثلاث صلوات في وقتها. بقيت اثنتان.</p>
-<div style="margin-top:52px">{"".join(row(*r) for r in rows)}</div></div>''')
+# the home screen now lives in app_screens.py; copy its home.png next to these for phone_trio
 # --- launcher: the icon among ordinary neighbours
 cols=['#2F7D5B','#1E4E8C','#D9A441','#3C3C46','#5AA9E6','#7A8B99','#23806F','#B9C0CC','#31415E','#8C6BB1','#4B5563']
 def ic(i): return f'<div style="width:58px;height:58px;border-radius:19px;background:{cols[i]};opacity:.92"></div>'
