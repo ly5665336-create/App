@@ -97,6 +97,9 @@ def icons(w=9.5):
     o['qisas']=(u([hull_,wave,Polygon([(33,55),(67,55),(67,66),(50,76),(33,66)]).buffer(1.5)]),R(50,91,9,3.8))
     o['sira']=(u([stroke([(22,12),(62,12)]+arc(62,28,16,-90,90)+[(38,44)]+arc(38,58,14,270,90)+[(54,72)],w,'round'),Point(22,12).buffer(10.5)]),R(74,74,15,6.5))
     o['sunan']=(u([st((18,18),(60,60)),stroke([(18,18),(54,54)],15,'round')]+[stroke([(58,58),p],4.6,'round') for p in ((66,86),(75,82),(82,75),(86,66))]),R(76,26,12,5))
+    rays=[stroke([(50+27*math.cos(math.radians(a)),46+27*math.sin(math.radians(a))),(50+39*math.cos(math.radians(a)),46+39*math.sin(math.radians(a)))],8,'round') for a in (12,51,90,129,168)]
+    o['sabah']=(u([st((10,18),(90,18))]+rays),R(50,46,15,6.4))
+    o['masa']=(u([st((8,40),(20,40)),st((80,40),(92,40)),st((24,20),(76,20)),st((40,2),(60,2))]),R(50,52,22,9.5))
     o['library']=(u([stroke([(12,12),(12,86),(32,86),(32,12),(12,12)],w,'round'),stroke([(32,12),(32,74),(52,74),(52,12)],w,'round'),stroke([(52,12),(88,12)],w,'round'),A.rotate(stroke([(61,16),(61,80),(79,80),(79,16),(61,16)],w,'round'),14,origin=(70,16))]),R(77,40,1,.4))
     o['library']=(o['library'][0].difference(Point(22,66).buffer(12.5)),R(22,66,9.5,4))
     o['sajjadah']=tuple(A.scale(x,.86,.86,origin=(50,50)) for x in o['sajjadah'])
